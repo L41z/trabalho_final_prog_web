@@ -1,0 +1,699 @@
+/* ==========================================================================
+   1. VARIÁVEIS E CONFIGURAÇÕES GLOBAIS (CSS3)
+   ========================================================================== */
+:root {
+    --cor-primaria: #d95d39;
+    /* Laranja-Caju vibrante */
+    --cor-primaria-escura: #b54524;
+    --cor-secundaria: #f0a202;
+    /* Amarelo-Buriti */
+    --cor-verde: #2e5a36;
+    /* Verde-Caatinga */
+    --cor-fundo: #faf6f0;
+    /* Creme suave */
+    --cor-fundo-alt: #f1e9dc;
+    /* Bege claro para contraste de seções */
+    --cor-escura: #2b2118;
+    /* Marrom-café escuro */
+    --cor-texto: #4a3f35;
+    --cor-branca: #ffffff;
+    --sombra-card: 0 8px 20px rgba(43, 33, 24, 0.08);
+    --raio-borda: 10px;
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Rolagem suave ao clicar nos links do menu */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+/* Classes utilitárias de layout */
+.container {
+    width: 90%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.secao {
+    padding: 80px 0;
+}
+
+.secao-fundo-alternativo {
+    background-color: var(--cor-fundo-alt);
+}
+
+.secao-fundo-escuro {
+    background-color: var(--cor-escura);
+    color: var(--cor-branca);
+}
+
+/* ==========================================================================
+   2. CABEÇALHO E NAVEGAÇÃO (FLEXBOX + STICKY)
+   ========================================================================== */
+.cabecalho {
+    background-color: var(--cor-branca);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.cabecalho-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cor-escura);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--cor-primaria);
+}
+
+.menu-lista {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.menu-lista a {
+    text-decoration: none;
+    color: var(--cor-escura);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.menu-lista a:hover {
+    color: var(--cor-primaria);
+}
+
+.btn-menu {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca) !important;
+    padding: 10px 20px;
+    border-radius: var(--raio-borda);
+    transition: background-color 0.3s ease;
+}
+
+.btn-menu:hover {
+    background-color: var(--cor-primaria-escura);
+}
+
+/* ==========================================================================
+   3. SEÇÃO HERO
+   ========================================================================== */
+.hero {
+    background: linear-gradient(135deg, rgba(43, 33, 24, 0.92), rgba(217, 93, 57, 0.85)), url('../resources/images/ponte_estaiada.png') center/cover no-repeat;
+    color: var(--cor-branca);
+    padding: 110px 0;
+    text-align: center;
+}
+
+.hero-conteudo {
+    max-width: 780px;
+}
+
+.tag-evento {
+    display: inline-block;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-escura);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 35px;
+    opacity: 0.95;
+}
+
+.hero-botoes {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-primario,
+.btn-secundario {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: var(--raio-borda);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.btn-primario {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca);
+}
+
+.btn-primario:hover {
+    background-color: var(--cor-primaria-escura);
+    transform: translateY(-2px);
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--cor-branca);
+    border: 2px solid var(--cor-branca);
+}
+
+.btn-secundario:hover {
+    background-color: var(--cor-branca);
+    color: var(--cor-escura);
+}
+
+.btn-largura-total {
+    width: 100%;
+}
+
+/* ==========================================================================
+   4. SEÇÃO SOBRE (FLEXBOX)
+   ========================================================================== */
+.sobre-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.sobre-texto {
+    flex: 1 1 450px;
+}
+
+.sobre-texto h2 {
+    font-size: 2rem;
+    color: var(--cor-escura);
+    margin-bottom: 16px;
+}
+
+.sobre-texto p {
+    margin-bottom: 15px;
+}
+
+.sobre-destaques {
+    flex: 1 1 300px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+.destaque-box {
+    background-color: var(--cor-branca);
+    padding: 24px 18px;
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-card);
+    text-align: center;
+    flex: 1;
+    border-bottom: 4px solid var(--cor-secundaria);
+}
+
+.destaque-box strong {
+    display: block;
+    font-size: 2rem;
+    color: var(--cor-primaria);
+}
+
+.destaque-box span {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   5. VITRINE DE PRATOS TÍPICOS (CARDS COM FLEXBOX)
+   ========================================================================== */
+.cabecalho-secao {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.cabecalho-secao h2 {
+    font-size: 2.1rem;
+    color: var(--cor-escura);
+    margin-bottom: 8px;
+}
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.card-prato {
+    background-color: var(--cor-branca);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-card);
+    overflow: hidden;
+    flex: 1 1 250px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-prato:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(43, 33, 24, 0.15);
+}
+
+.badge-destaque {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-escura);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    z-index: 10;
+}
+
+.badge-destaque.verde {
+    background-color: var(--cor-verde);
+    color: var(--cor-branca);
+}
+
+.card-imagem {
+    height: 170px;
+    background-size: cover;
+    background-position: center;
+}
+
+.img-maria-isabel {
+    background-image: url(../resources/images/maria_isabel.png);
+}
+
+.img-capote {
+    background-image: url(../resources/images/capote.png);
+}
+
+.img-panelada {
+    background-image: url(../resources/images/panelada.png);
+}
+    
+.img-cajuina {
+    background-image: url(../resources/images/cajuina.png);
+}
+
+.card-corpo {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.card-corpo h3 {
+    font-size: 1.2rem;
+    color: var(--cor-escura);
+    margin-bottom: 10px;
+}
+
+.card-corpo p {
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+}
+
+.preco {
+    font-weight: 700;
+    color: var(--cor-verde);
+    font-size: 0.95rem;
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+}
+
+/* ==========================================================================
+   6. PROGRAMAÇÃO CULTURAL (CSS GRID)
+   ========================================================================== */
+.grid-programacao {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.item-agenda {
+    background-color: var(--cor-branca);
+    padding: 28px;
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-card);
+    border-left: 5px solid var(--cor-primaria);
+}
+
+.horario {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.item-agenda h3 {
+    color: var(--cor-escura);
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   7CARROSSEL DE IMAGENS INTERATIVO (AUTOPLAY + SWIPE + KEYBOARD)
+   ========================================================================== */
+.carrossel {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: var(--raio-borda, 10px);
+    box-shadow: 0 8px 20px rgba(43, 33, 24, 0.12);
+    /* Permite rolagem vertical na página enquanto captura gestos horizontais no mobile */
+    touch-action: pan-y;
+    cursor: grab;
+    outline: none;
+}
+
+.carrossel:active {
+    cursor: grabbing;
+}
+
+/* Trilho com transição suave */
+.carrossel-trilho {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+}
+
+/* Configuração dos Slides */
+.slide {
+    min-width: 100%;
+    opacity: 0.5;
+    transform: scale(0.96);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    user-select: none;
+}
+
+/* Efeito de destaque para o slide ativo gerenciado pelo JS */
+.slide.ativo {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.slide img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    /* Evita arrastar a imagem nativa do navegador durante o swipe */
+}
+
+/* Botões de Navegação Lateral */
+.btn-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(43, 33, 24, 0.65);
+    color: #ffffff;
+    border: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+    z-index: 10;
+}
+
+.btn-nav:hover {
+    background-color: rgba(217, 93, 57, 0.95);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.anterior {
+    left: 16px;
+}
+
+.proximo {
+    right: 16px;
+}
+
+/* Indicadores (Bolinhas) */
+.indicadores {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.indicador {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.indicador.ativo {
+    background-color: #ffffff;
+    transform: scale(1.35);
+}
+
+.legenda {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 1rem;
+
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out 0.3s;
+    pointer-events: none;
+    /* Impede que a legenda interfira na interação do usuário */
+}
+
+.slide.ativo .legenda {
+    opacity: 1;
+}
+
+
+/* ==========================================================================
+   8. FORMULÁRIO DE INSCRIÇÃO
+   ========================================================================== */
+.inscricao-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.inscricao-info {
+    flex: 1 1 400px;
+}
+
+.inscricao-info h2 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    color: var(--cor-secundaria);
+}
+
+.lista-beneficios {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.lista-beneficios li {
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.formulario-cadastro {
+    flex: 1 1 380px;
+    background-color: var(--cor-branca);
+    color: var(--cor-escura);
+    padding: 32px;
+    border-radius: var(--raio-borda);
+}
+
+.campo-grupo {
+    margin-bottom: 18px;
+}
+
+.campo-grupo label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.campo-grupo input,
+.campo-grupo select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+}
+
+/* ==========================================================================
+   9. RODAPÉ E MEDIA QUERIES (RESPONSIVIDADE)
+   ========================================================================== */
+.rodape {
+    background-color: #1e1711;
+    color: #ccc;
+    padding: 25px 0;
+    font-size: 0.9rem;
+}
+
+.rodape-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 1024px) {
+    .cabecalho-conteudo {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .sobre-destaques {
+        flex-direction: column;
+    }
+
+    .sobre-destaques .destaque-box {
+        width: 100%;
+    }
+
+    .cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cabecalho-conteudo {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .menu-lista {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .rodape-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .slide img {
+        height: 260px;
+    }
+
+    .btn-nav {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .sobre-destaques {
+        flex-direction: column;
+    }
+
+    .sobre-destaques .destaque-box {
+        width: 100%;
+    }
+
+    .legenda {
+        text-align: center;
+    }
+}
+
+
+/* ==========================================================================
+   10. ANIMAÇÕES E TRANSIÇÕES ADICIONAIS
+   ========================================================================== */
+
+@keyframes pulsar {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(217, 93, 57, 0.7);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(217, 93, 57, 0.7);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(217, 93, 57, 0.7);
+    }
+
+}
+
+/* Aplicação no botão primário */
+.btn-primario {
+    animation: pulsar 2.5s infinite;
+}
