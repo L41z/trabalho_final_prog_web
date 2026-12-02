@@ -501,14 +501,14 @@ body {
 
 .legenda {
     position: absolute;
-    bottom: 50px;
+    bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
-    color: #ffffff;
-    background-color: rgba(0, 0, 0, 0.5);
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 1rem;
+    color: var(--cor-texto);
+    background-color: var(--cor-branca);
+    padding: 6px 14px;
+    border-radius: var(--raio-borda);
+    font-size: 0.9rem;
 
     opacity: 0;
     transition: opacity 0.5s ease-in-out 0.3s;
@@ -683,7 +683,7 @@ body {
 
     50% {
         transform: scale(1.05);
-        box-shadow: 0 0 20px rgba(217, 93, 57, 0.7);
+        box-shadow: 0 0 18px rgba(217, 93, 57, 0.7);
     }
 
     100% {
@@ -695,5 +695,5 @@ body {
 
 /* Aplicação no botão primário */
 .btn-primario {
-    animation: pulsar 2.5s infinite;
+    animation: pulsar 1.5s normal infinite;
 }
